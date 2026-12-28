@@ -265,3 +265,137 @@ if(typeof document!=='undefined') document.addEventListener('DOMContentLoaded',f
   refreshShares();
 });
 if(typeof module!=='undefined') module.exports={buildPlan:buildPlan,buildPlanV2:buildPlanV2,resolveShares:resolveShares};
+
+// ---- Free-forever features: presets, saved plans, share links, behind-schedule re-plan ----
+var PRESETS={
+  sat:{label:'SAT',subjects:[['SAT Math',3,1],['Reading & Writing',3,3],['Vocabulary',1,3]]},
+  ap:{label:'AP exams',subjects:[['AP Calculus',3,1],['AP Biology',3,3],['AP English Lang',2,3],['AP US History',2,1]]},
+  gcse:{label:'GCSE',subjects:[['Maths',3,1],['English Language',2,3],['Biology',2,3],['Chemistry',2,1],['History',1,3]]},
+  finals:{label:'Finals week',subjects:[['Hardest final',3,1],['Second final',3,3],['Third final',2,3],['Lightest final',1,5]]}
+};
+function applyPreset(key){
+  var p=PRESETS[key]; if(!p) return;
+  document.getElementById('subjects').innerHTML='';
+  p.subjects.forEach(function(s){ addSubject(s[0],s[1],s[2]); });
+  refreshShares();
+}
+function collectState(){
+  var wd={}; document.querySelectorAll('.wd').forEach(function(el){ wd[el.dataset.dow]=el.value; });
+  var exc=[]; document.querySelectorAll('.exc-row').forEach(function(el){
+    exc.push({d:el.querySelector('.exc-date').value,h:el.querySelector('.exc-hours').value}); });
+  return {subjects:readSubjects(),period:document.getElementById('period').value,
+    start:document.getElementById('start').value,exam:document.getElementById('exam').value,
+    end:document.getElementById('end').value,session:document.getElementById('session').value,
+    weekday:wd,exceptions:exc,plan:lastPlan};
+}
+function applyState(st){
+  if(!st) return;
+  document.getElementById('subjects').innerHTML='';
+  (st.subjects||[]).forEach(function(s){
+    addSubject(s.name,s.weight,s.conf);
+    var el=document.querySelectorAll('.subj'); el=el[el.length-1];
+    if(s.locked){ el.querySelector('.s-lock').checked=true; el.querySelector('.s-share').value=s.share||0; }
+    if(s.targetHours) el.querySelector('.s-target').value=s.targetHours;
+  });
+  ['period','start','exam','end','session'].forEach(function(id){ if(st[id]) document.getElementById(id).value=st[id]; });
+  if(st.weekday) document.querySelectorAll('.wd').forEach(function(el){ if(st.weekday[el.dataset.dow]!==undefined) el.value=st.weekday[el.dataset.dow]; });
+  document.getElementById('exceptions').innerHTML='';
+  (st.exceptions||[]).forEach(function(e){ if(!e.d) return; addException();
+    var rows=document.querySelectorAll('.exc-row'), r=rows[rows.length-1];
+    r.querySelector('.exc-date').value=e.d; r.querySelector('.exc-hours').value=e.h; });
+  refreshShares();
+  if(st.plan&&st.plan.length){ lastPlan=st.plan; lastSubjects=st.subjects||[];
+    renderPlan(null); document.getElementById('exports').style.display='flex'; }
+}
+var LS_KEY='sp_saved_plans_v1';
+function loadSaved(){ try{ return JSON.parse(localStorage.getItem(LS_KEY)||'{}'); }catch(e){ return {}; } }
+function refreshSavedList(){
+  var sel=document.getElementById('savedPlans'); if(!sel) return;
+  var all=loadSaved(), names=Object.keys(all);
+  sel.innerHTML='<option value="">Saved plans ('+names.length+')</option>'+
+    names.map(function(n){ return '<option value="'+esc(n)+'">'+esc(n)+'</option>'; }).join('');
+}
+function savePlan(){
+  var name=prompt('Name this plan:','My plan'); if(!name) return;
+  var all=loadSaved(); all[name]=collectState();
+  try{ localStorage.setItem(LS_KEY,JSON.stringify(all)); }catch(e){ alert('Browser storage is full.'); return; }
+  refreshSavedList(); alert('Saved "'+name+'" in this browser.');
+}
+function openSaved(){
+  var sel=document.getElementById('savedPlans'); if(!sel||!sel.value) return;
+  applyState(loadSaved()[sel.value]);
+}
+function deleteSaved(){
+  var sel=document.getElementById('savedPlans'); if(!sel||!sel.value) return;
+  var all=loadSaved(); delete all[sel.value];
+  localStorage.setItem(LS_KEY,JSON.stringify(all)); refreshSavedList();
+}
+function shareLink(){
+  var enc=btoa(unescape(encodeURIComponent(JSON.stringify(collectState()))))
+    .replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  var url=location.origin+location.pathname+'?p='+enc;
+  if(navigator.clipboard) navigator.clipboard.writeText(url);
+  prompt('Share link (copied if your browser allowed it):',url);
+}
+function stateFromURL(){
+  var m=location.search.match(/[?&]p=([^&]+)/); if(!m) return null;
+  try{ var b=m[1].replace(/-/g,'+').replace(/_/g,'/');
+    return JSON.parse(decodeURIComponent(escape(atob(b)))); }catch(e){ return null; }
+}
+// Move unfinished sessions from past days forward into upcoming capacity. Pure, testable.
+function replanBehind(plan,todayIso,weekdayMinutes){
+  var pending=[], kept=[];
+  plan.forEach(function(d){
+    var done=d.blocks.filter(function(b){return b.done;});
+    var undone=d.blocks.filter(function(b){return !b.done;});
+    if(d.date<todayIso){ pending=pending.concat(undone); if(done.length) kept.push({date:d.date,label:d.label,capacity:d.capacity,blocks:done}); }
+    else kept.push({date:d.date,label:d.label,capacity:d.capacity,blocks:d.blocks.slice()});
+  });
+  if(!pending.length) return {days:kept,moved:0,unplaced:0};
+  var byDate={}; kept.forEach(function(d){ byDate[d.date]=d; });
+  var cur=parseDate(todayIso), moved=0, guard=0;
+  while(pending.length&&guard++<180){
+    var key=iso(cur);
+    var cap=weekdayMinutes[cur.getDay()]||0;
+    if(cap>0){
+      var day=byDate[key];
+      if(!day){ day={date:key,label:fmt(cur),capacity:cap,blocks:[]}; byDate[key]=day; kept.push(day); }
+      var used=day.blocks.reduce(function(a,b){return a+b.minutes;},0);
+      while(pending.length&&used+pending[0].minutes<=Math.max(cap,used+pending[0].minutes)&&used<cap){
+        var b=pending.shift(); day.blocks.push(b); used+=b.minutes; moved++;
+      }
+    }
+    cur.setDate(cur.getDate()+1);
+  }
+  kept.sort(function(a,b){ return a.date<b.date?-1:1; });
+  return {days:kept.filter(function(d){return d.blocks.length;}),moved:moved,unplaced:pending.length};
+}
+function fellBehind(){
+  if(!lastPlan.length){ alert('Generate a plan first.'); return; }
+  var wd={}; document.querySelectorAll('.wd').forEach(function(el){ wd[+el.dataset.dow]=Math.round((parseFloat(el.value)||0)*60); });
+  var res=replanBehind(lastPlan,iso(new Date()),wd);
+  if(!res.moved){ alert('Nothing behind schedule — no unfinished sessions in past days.'); return; }
+  lastPlan=res.days; renderPlan(null);
+  alert('Re-planned: '+res.moved+' unfinished session(s) moved forward'+(res.unplaced?', '+res.unplaced+' could not fit in 180 days':'')+'.');
+}
+if(typeof document!=='undefined') document.addEventListener('DOMContentLoaded',function(){
+  var tool=document.querySelector('.tool'); if(!tool) return;
+  var bar=document.createElement('div'); bar.className='presetbar';
+  bar.innerHTML='<label style="font-size:13.5px;color:#55606e">Exam preset</label>'+
+    '<select id="preset"><option value="">Choose a preset (free)</option>'+
+    Object.keys(PRESETS).map(function(k){ return '<option value="'+k+'">'+PRESETS[k].label+'</option>'; }).join('')+'</select>';
+  tool.insertBefore(bar,tool.firstChild);
+  document.getElementById('preset').addEventListener('change',function(){ applyPreset(this.value); });
+  var plan=document.createElement('div'); plan.className='planbar';
+  plan.innerHTML='<select id="savedPlans"></select>'+
+    '<button type="button" class="ghost" onclick="savePlan()">Save plan</button>'+
+    '<button type="button" class="ghost" onclick="openSaved()">Open</button>'+
+    '<button type="button" class="ghost" onclick="deleteSaved()">Delete</button>'+
+    '<button type="button" class="ghost" onclick="shareLink()">Share link</button>'+
+    '<button type="button" class="ghost" onclick="fellBehind()">Fell behind? Re-plan</button>';
+  var exportsEl=document.getElementById('exports');
+  if(exportsEl) exportsEl.parentNode.insertBefore(plan,exportsEl);
+  refreshSavedList();
+  var shared=stateFromURL(); if(shared) applyState(shared);
+});
+if(typeof module!=='undefined') module.exports.replanBehind=replanBehind;
