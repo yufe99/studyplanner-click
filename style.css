@@ -43,3 +43,7 @@ table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid
 .delblock{background:#f3e9e9;color:#a33;float:right}
 .note.warn{background:#fdeeee;border-color:#f2c1c1}
 @media print{.block{cursor:default}.mini{display:none}}
+
+.adslot{margin:26px 0;min-height:90px;border:1px dashed #d8d2c2;border-radius:10px;background:#fffdf6;display:flex;align-items:center;justify-content:center;color:#b3a888;font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+.presetbar,.planbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}.presetbar select,.planbar select{width:auto;flex:1;min-width:170px}
+@media print{.adslot,.presetbar,.planbar{display:none}}
