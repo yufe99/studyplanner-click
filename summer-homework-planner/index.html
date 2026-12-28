@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Summer Homework Planner — Free Plan Generator | StudyPlanner.click</title><meta name="description" content="Turn a summer packet and reading goal into a week-by-week plan: grade, break dates, 20 minutes a day, travel weeks skipped. Printable reading log included. Free forever, no sign-in."><link rel="canonical" href="https://studyplanner.click/summer-homework-planner/">
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css"><script src="/analytics.js"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do US students get summer homework?", "acceptedAnswer": {"@type": "Answer", "text": "It varies by school and district. Many elementary and middle schools send a summer packet (math and reading worksheets) and a reading log; some require specific books, and AP or honors classes often assign summer reading or problem sets. Others assign nothing. Check your school's packet or teacher letter, then enter its page count and reading goal here."}}, {"@type": "Question", "name": "How many minutes a day should summer homework take?", "acceptedAnswer": {"@type": "Answer", "text": "For most elementary students, 15-30 minutes a day, 4-5 days a week, finishes a typical packet without taking over the break. This planner defaults to 20 minutes a day. Older students with AP summer work may need 30-45 minutes."}}, {"@type": "Question", "name": "What if we travel or go to camp?", "acceptedAnswer": {"@type": "Answer", "text": "Enter your travel or camp weeks as weeks to skip. The planner spreads packet pages and reading over the remaining active weeks only, so there is no catch-up pile when you get home."}}]}</script></head><body>
+<header><div class="nav"><a class="logo" href="/">StudyPlanner<span>.click</span></a><nav><a href="/summer-homework-planner/">Summer Homework</a><a href="/academic-planner/">Academic Planner</a><a href="/student-planner/">Student Planner</a><a href="/study-schedule/">Study Schedule</a><a href="/college-planner/">College Planner</a><a href="/exam-study-planner/">Exam Planner</a><a href="/free/">Free Forever</a></nav></div></header>
+
+<main class="wrap"><h1>Summer Homework Planner</h1><p class="lede">Turn the summer packet and reading goal into a calm week-by-week plan — about 20 minutes a day, travel weeks skipped, printable log included. Free forever, no sign-in.</p>
+<div class="tool"><div class="row">
+<label>Grade<select id="grade"><option value="Kindergarten grade">Kindergarten grade</option><option value="1st grade">1st grade</option><option value="2nd grade">2nd grade</option><option value="3rd grade">3rd grade</option><option value="4th grade" selected>4th grade</option><option value="5th grade">5th grade</option><option value="6th grade">6th grade</option><option value="7th grade">7th grade</option><option value="8th grade">8th grade</option><option value="9th grade">9th grade</option><option value="10th grade">10th grade</option><option value="11th grade">11th grade</option><option value="12th grade">12th grade</option></select></label>
+<label>Break starts<input type="date" id="breakStart"></label>
+<label>Back to school<input type="date" id="breakEnd"></label>
+<label>Minutes per day<input type="number" id="minutesDay" min="5" max="180" step="5" value="20"></label>
+</div><div class="row">
+<label>Packet pages (total)<input type="number" id="packetPages" min="0" max="1000" value="60"></label>
+<label>Reading goal (books)<input type="number" id="readingBooks" min="0" max="50" value="3"></label>
+<label>Reading minutes / study day<input type="number" id="readingMinutes" min="0" max="180" step="5" value="15"></label>
+<label>Study days per week<select id="daysWeek"><option value="3">3 days</option><option value="4">4 days</option><option value="5" selected>5 days (Mon–Fri)</option><option value="6">6 days</option><option value="7">Every day</option></select></label>
+</div><div class="row">
+<label>Travel / camp weeks to skip<input type="number" id="travelWeeks" min="0" max="8" value="1"></label>
+<label>Travel starts (optional)<input type="date" id="travelStart"></label>
+</div>
+<div class="actions"><button class="primary" onclick="generateSummer()">Generate my summer plan</button></div>
+<div class="actions" id="exports" style="display:none"><button class="ghost" onclick="window.print()">Print / Save PDF</button><button class="ghost" onclick="copySummerPlan()">Copy as text</button><button class="ghost" onclick="downloadSummerPlan()">Download .txt</button></div>
+<div id="result"></div></div>
+<div class="adslot" data-ad-slot="placeholder" aria-label="Advertisement"><span>Ad</span></div>
+<h2>Do US students actually get summer homework?</h2>
+<p>Often, yes — but it depends on the school. Many US elementary and middle schools send home a summer packet of math and reading worksheets plus a reading log to hand in during the first week back. Some assign specific books; AP and honors classes frequently assign summer reading or problem sets. Other schools assign nothing at all and simply encourage reading. Whatever your school sent, the trick is the same: spread it thin. A 60-page packet sounds huge in August and trivial at two pages a day in June.</p>
+<h2>The 20-minute routine</h2>
+<p>Pick one anchor time — after breakfast works well — and stop when the timer ends, even mid-page. Short, daily, boring beats long weekend catch-ups: kids keep the habit, parents keep the peace, and the packet quietly shrinks. This planner defaults to 20 minutes a day, five days a week, and warns you if your packet works out to more than 10 pages per study day.</p>
+<h2>Travel weeks are real weeks off</h2>
+<p>Camp, grandparents, road trips — enter those weeks as weeks to skip and the plan redistributes pages and reading over the active weeks only. No double homework the week you get home. If you know when you travel, add the travel start date so the skipped weeks land in the right place.</p>
+<h2>Reading goal, without the nagging</h2>
+<p>Set a book goal and a minutes-per-day target, then use the printable reading log under your plan: one row per session, parent initials at the end. For a standalone log with more rows per book, use the <a href="/summer-reading-log-printable/">summer reading log printable</a>. When the break winds down, the <a href="/back-to-school-planner/">back to school planner</a> counts you down to the first morning.</p>
+<h2>FAQ</h2>
+<h3>Do US students get summer homework?</h3><p>It varies by school and district. Many elementary and middle schools send a summer packet and a reading log; AP and honors classes often assign summer reading. Check your teacher's letter, then enter the page count and reading goal above.</p>
+<h3>How many minutes a day?</h3><p>15–30 minutes a day, 4–5 days a week, suits most elementary students — hence the 20-minute default. AP summer work may need 30–45.</p>
+<h3>Is this free?</h3><p>Yes — free forever, no sign-in, no account. The site is supported by ads; see <a href="/free/">Free Forever</a>. Your plan is generated in your browser and never uploaded.</p>
+<div class="adslot" data-ad-slot="placeholder" aria-label="Advertisement"><span>Ad</span></div></main>
+<footer><div class="foot"><div><strong>StudyPlanner.click</strong><br>Free study planner — no sign-in.<br>Contact: <!--email_off-->hello@studyplanner.click<!--/email_off--></div>
+<div><a href="/summer-homework-planner/">Summer Homework Planner</a><br><a href="/summer-reading-log-printable/">Summer Reading Log Printable</a><br><a href="/back-to-school-planner/">Back to School Planner</a></div>
+<div><a href="/academic-planner/">Academic Planner</a><br><a href="/student-planner/">Student Planner</a><br><a href="/study-schedule/">Study Schedule</a><br><a href="/college-planner/">College Planner</a></div>
+<div><a href="/exam-study-planner/">Exam Study Planner</a><br><a href="/how-to-create-a-study-planner/">How to Create a Study Planner</a><br><a href="/free/">Free Forever</a></div>
+<div><a href="/about/">About</a><br><a href="/terms/">Terms</a><br><a href="/privacy/">Privacy</a></div></div></footer>
+<script src="/summer.js"></script></body></html>
