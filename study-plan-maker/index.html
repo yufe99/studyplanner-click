@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study Plan Maker — Free Online, No Sign-In | StudyPlanner.click</title><meta name="description" content="A study plan maker, not a blank template: enter subjects, exam date and hours per day, and get a dated plan with spaced review, overload warnings and a fell-behind re-plan. Free online, no sign-in."><link rel="canonical" href="https://studyplanner.click/study-plan-maker/">
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css"><script src="/analytics.js"></script></head><body>
+<header><div class="nav"><a class="logo" href="/">StudyPlanner<span>.click</span></a><nav><a href="/summer-homework-planner/">Summer Homework</a><a href="/academic-planner/">Academic Planner</a><a href="/student-planner/">Student Planner</a><a href="/study-schedule/">Study Schedule</a><a href="/college-planner/">College Planner</a><a href="/exam-study-planner/">Exam Planner</a><a href="/free/">Free Forever</a></nav></div></header>
+<main class="wrap"><h1>Study Plan Maker — Free Online</h1><p class="lede">A template hands you empty boxes and wishes you luck. A maker does the arithmetic: you give it subjects, a deadline and the hours you actually have, and it hands back dated sessions — review days included. The tool below is pre-loaded with a finals-week example so you can see the difference in one click.</p><div class="tool" id="maker"><div id="subjects"></div>
+<button type="button" class="ghost" id="addSubj" onclick="addSubject()">+ Add subject</button>
+<div class="row" style="margin-top:14px"><label>Plan length<select id="period"><option value="7" selected>7 days</option><option value="14">2 weeks</option><option value="30">1 month</option><option value="90">3 months</option><option value="exam">Until my exam</option><option value="custom">Custom dates</option></select></label>
+<label>Start date<input type="date" id="start"></label>
+<label>Exam date<input type="date" id="exam"></label>
+<label>Custom end date<input type="date" id="end"></label>
+<label>Session length<select id="session"><option value="25">25 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>60 min</option><option value="90">90 min</option></select></label></div>
+<label style="font-size:13.5px;color:#55606e">Study hours per day (0 = rest day)</label>
+<div class="wdgrid"><label>Mon<input type="number" class="wd" data-dow="1" min="0" max="16" step="0.5" value="4"></label><label>Tue<input type="number" class="wd" data-dow="2" min="0" max="16" step="0.5" value="4"></label><label>Wed<input type="number" class="wd" data-dow="3" min="0" max="16" step="0.5" value="4"></label><label>Thu<input type="number" class="wd" data-dow="4" min="0" max="16" step="0.5" value="4"></label><label>Fri<input type="number" class="wd" data-dow="5" min="0" max="16" step="0.5" value="4"></label><label>Sat<input type="number" class="wd" data-dow="6" min="0" max="16" step="0.5" value="4"></label><label>Sun<input type="number" class="wd" data-dow="0" min="0" max="16" step="0.5" value="4"></label></div>
+<div id="exceptions"></div>
+<button type="button" class="ghost" onclick="addException()">+ Exception day (holiday / busy day)</button>
+<div class="actions"><button class="primary" onclick="generate()">Make my study plan</button></div>
+<div class="actions" id="exports" style="display:none"><button class="ghost" onclick="window.print()">Print / Save PDF</button><button class="ghost" onclick="downloadICS()">Download .ics calendar</button><button class="ghost" onclick="copyPlan()">Copy as text</button></div>
+<div id="result"></div></div>
+<div class="adslot" data-ad-slot="placeholder" aria-label="Advertisement"><span>Ad</span></div>
+
+<h2>Maker vs. template: the honest difference</h2>
+<p>Search “study plan template” and you get a pretty grid: seven columns, empty rows, maybe a motivational quote. The grid is not a plan — it is homework about homework. You still have to decide how much of Tuesday goes to chemistry, remember to revisit Monday's biology on Thursday, and notice that the 40 hours of revision you promised yourself do not fit into the 19 hours that exist before the exam. Most templates die in that gap between intention and arithmetic.</p>
+<p>This maker works backwards instead. You state the constraints — subjects, how heavy each one is, how confident you feel, the exam date, hours per weekday, rest days, one-off busy days — and it fills the calendar for you, flagging spaced-review sessions 1, 3 and 7 days after a topic first appears. If your target hours exceed the time available, it says so in plain numbers (“short by 6.5 h”) instead of quietly producing a fantasy.</p>
+<div class="tablewrap"><table>
+<tr><th></th><th>Blank template</th><th>This study plan maker</th></tr>
+<tr><td><strong>Who does the maths?</strong></td><td>You, cell by cell</td><td>The tool: shares split by subject weight and confidence, or locked by you</td></tr>
+<tr><td><strong>Review days</strong></td><td>You must remember to schedule them</td><td>Flagged automatically at +1, +3 and +7 days</td></tr>
+<tr><td><strong>Plan too big for the time?</strong></td><td>Looks fine until it collapses</td><td>Overload warning with the exact shortfall in hours</td></tr>
+<tr><td><strong>You miss a day</strong></td><td>Rewrite the grid, or abandon it</td><td>“Fell behind? Re-plan” moves unfinished sessions forward into real capacity</td></tr>
+<tr><td><strong>Getting it into your life</strong></td><td>Print it and hope</td><td>Print/PDF, .ics for Google or Apple Calendar, copy as text, share link</td></tr>
+</table></div>
+<p>Where a template genuinely wins: a fixed class timetable your school already set, or a teacher's assignment list with exact chapters per day. There is nothing to calculate there — just write it down. A maker earns its keep when the deadline is fixed but the division of your hours is not, which is most exam preparation. It also cannot know your syllabus: it schedules “Biology, 60 min”, not “Biology chapter 7”. Pair each block with the next chapter or past paper on your list and the plan becomes concrete.</p>
+
+<h2>Three real plans, with the numbers shown</h2>
+<p>Each example below can be loaded into the tool above with one click, then edited — change a subject name, unlock a share slider, drop Sunday to 0 — and regenerated. They are deliberately ordinary situations, because that is where plans usually break.</p>
+
+<h3>1. Finals week: 5 subjects, 7 study days, 4 hours a day</h3>
+<p>Exams start on day 8. You have 4 honest hours a day — after classes, food and some sleep — so the real budget is 28 hours, not “a week of studying”. Split by how shaky each subject feels, in 60-minute blocks:</p>
+<div class="tablewrap"><table>
+<tr><th>Subject</th><th>Situation</th><th>Share</th><th>Total</th><th>60-min blocks</th></tr>
+<tr><td>Calculus</td><td>Heavy, shaky — problem sets still slow</td><td>29%</td><td>8 h</td><td>8</td></tr>
+<tr><td>Biology</td><td>Heavy, okay — lots of memorisation</td><td>25%</td><td>7 h</td><td>7</td></tr>
+<tr><td>Chemistry</td><td>Normal load, shaky on equations</td><td>21%</td><td>6 h</td><td>6</td></tr>
+<tr><td>History</td><td>Normal, okay — essay outlines mostly done</td><td>14%</td><td>4 h</td><td>4</td></tr>
+<tr><td>English</td><td>Light, confident — just needs timed practice</td><td>11%</td><td>3 h</td><td>3</td></tr>
+</table></div>
+<p>The rhythm matters more than the totals. Days 1–2 carry the heaviest new work (two Calculus blocks on day 1 is fine); days 3–4 start mixing in +1 and +3 day reviews of what you did first; days 6–7 should be past papers and flashcards only — no new material, because anything first seen 48 hours before the exam has no time for a second pass. Note the honest limit of a 7-day plan: the +7 day review lands after the exam, so front-loading is not a preference, it is the only way spaced review fits at all. If your first exam is sooner than the others, switch the plan length to “Until my exam”, set that date, and let the <a href="/exam-study-planner/">exam study planner</a> view flag the final two days for you.</p>
+<p><button type="button" class="ghost" onclick="loadExample('finals')">Load the finals-week example</button></p>
+
+<h3>2. Certification prep: 90 days, 1.5 hours a day</h3>
+<p>Say you are studying for a professional certificate around a job: 90 days until the test, 1.5 hours on study days. A template would write “1.5 × 90 = 135 hours” and feel great. The maker counts the actual calendar: with Sundays off, 90 days holds about 77 study days, so the real budget is roughly 115 hours — and planning against 135 is exactly how people arrive at week 10 feeling mysteriously behind.</p>
+<p>At 45-minute sessions, 1.5 hours is two blocks a day, about 9 hours a week. A workable split across four strands: core concepts get the biggest share early (heavy and shaky, so the maker weights it first), practice questions and weak-area drills split the middle, and mock exams start small and grow. The weekly rhythm that falls out of the +1/+3/+7 review flags looks like this: new material Monday, Wednesday, Friday; its reviews land Tuesday, Thursday and the following week; Saturday is a mixed timed quiz that tells you which weak areas to feed back in. Roughly: weeks 1–6 learn the material once through, weeks 7–10 mostly questions and drills, final two weeks mocks and review only. If a work trip eats four days, add them as exception days rather than pretending they are study days — the plan rebalances instead of silently overloading the last week.</p>
+<p><button type="button" class="ghost" onclick="loadExample('cert')">Load the 90-day certification example</button></p>
+
+<h3>3. Summer maintenance: 3 sessions a week, no exam</h3>
+<p>Not every plan points at a test. For an 8-week summer where the goal is simply not to lose last year's maths, reading and Spanish, three 45-minute sessions a week is enough: say Tuesday maths problems, Thursday reading, Saturday Spanish vocabulary. That is 24 sessions, 18 hours total, 6 hours per subject across the whole summer.</p>
+<p>Keeping each subject on the same weekday is the trick — every session lands exactly 7 days after the last, which is the longest spaced-review interval this maker flags, so each week starts with a natural “what do I still remember?” check. Set honest expectations: 6 hours maintains a skill, it does not advance it a grade level. If a family holiday takes a week out, that subject just resumes the next week; nothing cascades. Families juggling an actual assigned packet will get more from the <a href="/summer-homework-planner/">summer homework planner</a>, which spreads a known page count across the break.</p>
+<p><button type="button" class="ghost" onclick="loadExample('summer')">Load the summer example</button></p>
+
+<h2>How to make yours in about a minute</h2>
+<p>Add each subject and mark it Light, Normal or Heavy, and Confident, Okay or Shaky — shaky, heavy subjects automatically get more minutes. Pick a plan length or your exam date, set real hours per weekday (0 for rest days; be honest, the plan is only as good as this number), add exception days for birthdays and shifts, and generate. Then drag sessions between days, tick them off as you go, delete or add blocks. Regenerating keeps your check-offs, and you can save named plans in this browser or send yourself a share link. Everything runs locally — no account, nothing uploaded. New to planning altogether? The walkthrough in <a href="/how-to-create-a-study-planner/">how to create a study planner</a> covers choosing subjects and hours, and the <a href="/study-schedule/">study schedule</a> page focuses on shaping a single week.</p>
+
+<h2>Questions people actually ask</h2>
+<h3>My plan came out packed solid. Is that a bad sign?</h3>
+<p>It means your hours are fully allocated, which is normal — but check the overload warning first. If you set target hours per subject and they exceed the time available, the maker tells you the exact shortfall. Fix it by extending the period, adding 30 minutes to a few weekdays, or trimming the lightest subject's target — not by hoping. A plan with zero slack also breaks at the first bad day, so most people do better leaving one weekday lighter than they could manage.</p>
+<h3>I missed a day. Is the plan ruined?</h3>
+<p>No, and this is where a maker beats a printed template. Tick off what you did finish, then press “Fell behind? Re-plan”: unfinished sessions from past days move forward into upcoming days that still have capacity, instead of piling onto tomorrow. If they genuinely no longer fit before the exam, that is useful information early, while you can still cut a subject's share.</p>
+<h3>How many hours a day is realistic?</h3>
+<p>For school students on weekdays, 1.5–2.5 focused hours after homework is a sustainable band; 4 hours a day is a finals-week pace, not a term-time one. The certification example above works precisely because 1.5 hours survives contact with a job. Whatever number you enter, enter the one you will still be doing in week three.</p>
+<h3>Can I change the plan after generating it?</h3>
+<p>Yes — drag blocks between days, delete them, add your own, tick them off. If you change subjects or hours and regenerate, completed sessions stay completed. Save the plan in your browser to reopen it later, or copy a share link that encodes the whole plan in the URL.</p>
+<h3>Is it really free, with no sign-in?</h3>
+<p>Yes. Every feature on this page — presets, saved plans, share links, re-planning, exports — is free with no account and no trial clock. The <a href="/free/">Free Forever</a> page explains how the site pays for itself (ads, like the slots on this page) instead of charging students.</p>
+<div class="adslot" data-ad-slot="placeholder" aria-label="Advertisement"><span>Ad</span></div>
+</main>
+<footer><div class="foot"><div><strong>StudyPlanner.click</strong><br>Free study planner — no sign-in.<br>Contact: <!--email_off-->hello@studyplanner.click<!--/email_off--></div>
+<div><a href="/summer-homework-planner/">Summer Homework Planner</a><br><a href="/summer-reading-log-printable/">Summer Reading Log Printable</a><br><a href="/back-to-school-planner/">Back to School Planner</a></div>
+<div><a href="/academic-planner/">Academic Planner</a><br><a href="/student-planner/">Student Planner</a><br><a href="/study-schedule/">Study Schedule</a><br><a href="/college-planner/">College Planner</a></div>
+<div><a href="/study-plan-maker/">Study Plan Maker</a><br><a href="/exam-study-planner/">Exam Study Planner</a><br><a href="/how-to-create-a-study-planner/">How to Create a Study Planner</a><br><a href="/free/">Free Forever</a></div>
+<div><a href="/about/">About</a><br><a href="/terms/">Terms</a><br><a href="/privacy/">Privacy</a></div></div></footer>
+<script src="/planner.js"></script>
+<script>
+// Page presets for the three worked examples. planner.js is untouched; this only
+// fills its existing inputs via addSubject() and the form fields.
+function setWeekdayHours(map){
+  document.querySelectorAll('.wd').forEach(function(el){
+    el.value = (map[+el.dataset.dow] !== undefined) ? map[+el.dataset.dow] : 0;
+  });
+}
+function loadExample(key,noScroll){
+  var box = document.getElementById('subjects'); box.innerHTML = '';
+  document.getElementById('exceptions').innerHTML = '';
+  var today = new Date(); today.setHours(0,0,0,0);
+  document.getElementById('start').value = iso(today);
+  if(key === 'finals'){
+    [['Calculus',3,1,29],['Biology',3,3,25],['Chemistry',2,1,21],['History',2,3,14],['English',1,5,11]]
+      .forEach(function(s){ addSubject(s[0],s[1],s[2]); });
+    document.querySelectorAll('.subj').forEach(function(el,i){
+      el.querySelector('.s-lock').checked = true;
+      el.querySelector('.s-share').value = [29,25,21,14,11][i];
+    });
+    document.getElementById('period').value = '7';
+    document.getElementById('session').value = '60';
+    setWeekdayHours({0:4,1:4,2:4,3:4,4:4,5:4,6:4});
+  } else if(key === 'cert'){
+    [['Core concepts',3,1],['Practice questions',3,3],['Weak-area drills',2,1],['Mock exams',2,3]]
+      .forEach(function(s){ addSubject(s[0],s[1],s[2]); });
+    document.getElementById('period').value = '90';
+    document.getElementById('session').value = '45';
+    setWeekdayHours({0:0,1:1.5,2:1.5,3:1.5,4:1.5,5:1.5,6:1.5});
+  } else if(key === 'summer'){
+    [['Math problem set',2,3],['Reading',2,3],['Spanish vocabulary',2,3]]
+      .forEach(function(s){ addSubject(s[0],s[1],s[2]); });
+    var end = new Date(today.getTime() + 55*86400000); // 8 weeks
+    document.getElementById('end').value = iso(end);
+    document.getElementById('period').value = 'custom';
+    document.getElementById('session').value = '45';
+    setWeekdayHours({0:0,1:0,2:0.75,3:0,4:0.75,5:0,6:0.75});
+  }
+  refreshShares();
+  if(!noScroll) document.getElementById('maker').scrollIntoView({behavior:'smooth',block:'start'});
+}
+// Default view: the finals-week example, unless a shared plan (?p=) was opened.
+document.addEventListener('DOMContentLoaded',function(){
+  if(!/[?&]p=/.test(location.search)){
+    loadExample('finals',true);
+  }
+});
+</script></body></html>
