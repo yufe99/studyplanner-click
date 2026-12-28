@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study Schedule Maker — Free, No Sign-In | StudyPlanner.click</title><meta name="description" content="Build a study schedule that fits your day: subjects, hours and rest days in, daily plan out."><link rel="canonical" href="https://studyplanner.click/study-schedule/">
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css"></head><body>
+<header><div class="nav"><a class="logo" href="/">StudyPlanner<span>.click</span></a><nav><a href="/academic-planner/">Academic Planner</a><a href="/student-planner/">Student Planner</a><a href="/study-schedule/">Study Schedule</a><a href="/college-planner/">College Planner</a><a href="/exam-study-planner/">Exam Planner</a><a href="/pricing/">Pricing</a></nav></div></header>
+<main class="wrap"><h1>Study Schedule Maker</h1><p class="lede">Build a study schedule that fits your day: subjects, hours and rest days in, daily plan out.</p><div class="tool"><div id="subjects"></div>
+<button type="button" class="ghost" id="addSubj" onclick="addSubject()">+ Add subject</button>
+<div class="row" style="margin-top:14px"><label>Exam date<input type="date" id="exam"></label>
+<label>Hours per day<input type="number" id="hours" value="2" min="0.5" max="12" step="0.5"></label></div>
+<label style="font-size:13.5px;color:#55606e">Rest days</label>
+<div class="days"><label><input type="checkbox" class="rest" value="0">Sun</label><label><input type="checkbox" class="rest" value="6">Sat</label><label><input type="checkbox" class="rest" value="5">Fri</label></div>
+<div class="actions"><button class="primary" onclick="generate()">Generate my plan</button></div>
+<div class="actions" id="exports" style="display:none"><button class="ghost" onclick="window.print()">Print / Save PDF</button><button class="ghost" onclick="downloadICS()">Download .ics calendar</button><button class="ghost" onclick="copyPlan()">Copy as text</button></div>
+<div id="result"></div></div><h2>A schedule you will actually follow</h2><p>Most study schedules fail because they assume unlimited willpower. This maker caps your day at the hours you choose, rounds sessions to tidy 15-minute blocks, and leaves your rest days empty. Short, finished sessions build the habit; marathon plans build guilt.</p>
+<h2>Daily or weekly view</h2><p>The generated plan lists every study day until your exam with minutes per subject. Print it as a weekly wall chart, or import the .ics file so each session appears in your calendar at 4pm.</p>
+<h2>Adjust as you go</h2><p>Fell behind? Lower a subject's confidence and regenerate — time shifts toward what needs it. Ahead? Raise confidence and watch review blocks take over.</p></main>
+<footer><div class="foot"><div><strong>StudyPlanner.click</strong><br>Free study planner — no sign-in.<br>Contact: <!--email_off-->hello@studyplanner.click<!--/email_off--></div>
+<div><a href="/academic-planner/">Academic Planner</a><br><a href="/student-planner/">Student Planner</a><br><a href="/study-schedule/">Study Schedule</a><br><a href="/college-planner/">College Planner</a></div>
+<div><a href="/exam-study-planner/">Exam Study Planner</a><br><a href="/how-to-create-a-study-planner/">How to Create a Study Planner</a><br><a href="/pricing/">Pricing</a></div>
+<div><a href="/about/">About</a><br><a href="/terms/">Terms</a><br><a href="/privacy/">Privacy</a></div></div></footer>
+<script src="/planner.js"></script></body></html>

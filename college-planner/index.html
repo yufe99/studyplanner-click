@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>College Planner — Free, No Sign-In | StudyPlanner.click</title><meta name="description" content="Juggle lectures, labs and finals: a college study planner weighted by course difficulty."><link rel="canonical" href="https://studyplanner.click/college-planner/">
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css"></head><body>
+<header><div class="nav"><a class="logo" href="/">StudyPlanner<span>.click</span></a><nav><a href="/academic-planner/">Academic Planner</a><a href="/student-planner/">Student Planner</a><a href="/study-schedule/">Study Schedule</a><a href="/college-planner/">College Planner</a><a href="/exam-study-planner/">Exam Planner</a><a href="/pricing/">Pricing</a></nav></div></header>
+<main class="wrap"><h1>College Planner</h1><p class="lede">Juggle lectures, labs and finals: a college study planner weighted by course difficulty.</p><div class="tool"><div id="subjects"></div>
+<button type="button" class="ghost" id="addSubj" onclick="addSubject()">+ Add subject</button>
+<div class="row" style="margin-top:14px"><label>Exam date<input type="date" id="exam"></label>
+<label>Hours per day<input type="number" id="hours" value="2" min="0.5" max="12" step="0.5"></label></div>
+<label style="font-size:13.5px;color:#55606e">Rest days</label>
+<div class="days"><label><input type="checkbox" class="rest" value="0">Sun</label><label><input type="checkbox" class="rest" value="6">Sat</label><label><input type="checkbox" class="rest" value="5">Fri</label></div>
+<div class="actions"><button class="primary" onclick="generate()">Generate my plan</button></div>
+<div class="actions" id="exports" style="display:none"><button class="ghost" onclick="window.print()">Print / Save PDF</button><button class="ghost" onclick="downloadICS()">Download .ics calendar</button><button class="ghost" onclick="copyPlan()">Copy as text</button></div>
+<div id="result"></div></div><h2>Finals season, handled</h2><p>College courses are not equal: a cumulative organic chemistry final deserves more of your day than a take-home essay class. Weight each course, flag where you feel shaky, set your last final date, and get a day-by-day plan that front-loads the hard stuff.</p>
+<h2>Work around your timetable</h2><p>Pick rest days that match your class schedule — many students protect one full day off. Two to three hours on study days, done consistently, outperforms a panicked all-nighter before each exam.</p>
+<h2>Share with a study group</h2><p>Copy the plan as text into your group chat, or send the .ics file so everyone syncs the same sessions.</p></main>
+<footer><div class="foot"><div><strong>StudyPlanner.click</strong><br>Free study planner — no sign-in.<br>Contact: <!--email_off-->hello@studyplanner.click<!--/email_off--></div>
+<div><a href="/academic-planner/">Academic Planner</a><br><a href="/student-planner/">Student Planner</a><br><a href="/study-schedule/">Study Schedule</a><br><a href="/college-planner/">College Planner</a></div>
+<div><a href="/exam-study-planner/">Exam Study Planner</a><br><a href="/how-to-create-a-study-planner/">How to Create a Study Planner</a><br><a href="/pricing/">Pricing</a></div>
+<div><a href="/about/">About</a><br><a href="/terms/">Terms</a><br><a href="/privacy/">Privacy</a></div></div></footer>
+<script src="/planner.js"></script></body></html>
