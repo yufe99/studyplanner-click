@@ -60,3 +60,31 @@ table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid
 .checks .checkday{display:block;font-size:13.5px;margin:2px 0;white-space:nowrap}
 .checkday input{width:auto;margin:0 4px 0 0}
 @media print{header,footer,.adslot,.tool .row,.tool .actions,.tool>label{display:none!important}.tool{border:0;box-shadow:none;padding:0}.wrap{padding:0}h2{margin-top:18px}}
+
+/* audit 2026-12-29: trust badges, mobile first screen, share card, FAQ */
+.trustbadges{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 18px}
+.trustbadges li{border:1px solid #e6e2d8;background:#fff;border-radius:999px;padding:4px 12px;font-size:13.5px;color:#3a4452}
+.sharecard{background:linear-gradient(135deg,#2456c8,#3a76e8);color:#fff;border-radius:14px;padding:18px 20px;margin:18px 0}
+.sharecard h2{margin:0 0 4px;color:#fff;font-size:22px}
+.sharecard p{margin:0 0 12px;color:#e3ecff}
+.sharecard .stats{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 14px}
+.sharecard .stats div strong{display:block;font-size:24px;line-height:1.1}
+.sharecard .stats div span{font-size:12.5px;color:#c9dbff}
+.sharecard button{background:#fff;color:#2456c8}
+details{border:1px solid #e6e2d8;border-radius:10px;background:#fff;padding:12px 16px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 2px;color:#3a4452}
+@media(max-width:640px){
+  .nav{flex-wrap:nowrap;gap:10px;padding:10px 14px}
+  .logo{flex:0 0 auto;font-size:17px}
+  .nav nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .nav nav::-webkit-scrollbar{display:none}
+  .nav nav a{white-space:nowrap}
+  .wrap{padding:18px 14px 48px}
+  .tool{padding:16px 14px}
+  .lede{font-size:16px;margin-bottom:14px}
+  .actions button{flex:1 1 44%}
+  .actions .primary{flex:1 1 100%;padding:14px 18px;font-size:16px}
+  input,select{font-size:16px}
+}
+@media print{.sharecard,.trustbadges{display:none}}
