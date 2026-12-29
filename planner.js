@@ -166,7 +166,14 @@ function renderPlan(res){
   var out=document.getElementById('result');
   var totalMin=lastPlan.reduce(function(a,d){return a+d.blocks.reduce(function(x,b){return x+b.minutes;},0);},0);
   var doneMin=lastPlan.reduce(function(a,d){return a+d.blocks.reduce(function(x,b){return x+(b.done?b.minutes:0);},0);},0);
-  var html='<h2>Your study plan</h2><p>'+lastPlan.length+' study days · '+(totalMin/60).toFixed(1)+' hours planned'+
+  var html='<div class="sharecard"><h2>Your study plan is ready</h2>'+
+    '<div class="stats"><div><strong>'+lastPlan.length+'</strong><span>study days</span></div>'+
+    '<div><strong>'+(totalMin/60).toFixed(1)+' h</strong><span>planned</span></div>'+
+    '<div><strong>'+lastSubjects.length+'</strong><span>subjects</span></div>'+
+    (doneMin?'<div><strong>'+Math.round(doneMin/totalMin*100)+'%</strong><span>done</span></div>':'')+'</div>'+
+    '<p>Free forever, no sign-in — share the link and your study buddy sees the same plan.</p>'+
+    '<button type="button" onclick="sharePlan()">Share plan</button></div>'+
+    '<p>'+lastPlan.length+' study days · '+(totalMin/60).toFixed(1)+' hours planned'+
     (doneMin?' · '+(doneMin/60).toFixed(1)+' h done ('+Math.round(doneMin/totalMin*100)+'%)':'')+
     '. Drag sessions between days, tick them off, delete or add blocks — regenerating keeps your check-offs.</p>';
   if(res && res.overload){
@@ -336,6 +343,24 @@ function shareLink(){
   var url=location.origin+location.pathname+'?p='+enc;
   if(navigator.clipboard) navigator.clipboard.writeText(url);
   prompt('Share link (copied if your browser allowed it):',url);
+}
+// Result share: native share sheet where available, else copy the plan link.
+function sharePlan(){
+  if(!lastPlan.length){ alert('Generate a plan first, then share it.'); return; }
+  var enc=btoa(unescape(encodeURIComponent(JSON.stringify(collectState()))))
+    .replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  var url=location.origin+location.pathname+'?p='+enc;
+  var totalMin=lastPlan.reduce(function(a,d){return a+d.blocks.reduce(function(x,b){return x+b.minutes;},0);},0);
+  var text='My study plan: '+lastPlan.length+' study days, '+(totalMin/60).toFixed(1)+' hours, '+
+    lastSubjects.length+' subjects — made free with StudyPlanner.click (no sign-in).';
+  if(navigator.share){
+    navigator.share({title:'My study plan',text:text,url:url}).catch(function(){});
+  } else if(navigator.clipboard){
+    navigator.clipboard.writeText(text+' '+url).then(function(){ alert('Share text and plan link copied.'); })
+      .catch(function(){ prompt('Share link:',url); });
+  } else {
+    prompt('Share link:',url);
+  }
 }
 function stateFromURL(){
   var m=location.search.match(/[?&]p=([^&]+)/); if(!m) return null;
