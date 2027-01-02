@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Study Planner — Dated Plan From Subjects, Hours and Exam Date | StudyPlanner.click</title><meta property="og:type" content="website"><meta property="og:site_name" content="StudyPlanner.click"><meta property="og:title" content="Free Study Planner — Dated Plan From Subjects, Hours and Exam Date | StudyPlanner.click"><meta property="og:description" content="A study planner turns your subjects, how heavy each one is, how confident you feel, the exam date and the hours you really have into a dated day-by-day plan. Free, no sign-in, runs in your browser."><meta property="og:url" content="https://studyplanner.click/study-planner/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Free Study Planner — Dated Plan From Subjects, Hours and Exam Date | StudyPlanner.click"><meta name="twitter:description" content="A study planner turns your subjects, how heavy each one is, how confident you feel, the exam date and the hours you really have into a dated day-by-day plan. Free, no sign-in, runs in your browser."><meta name="description" content="A study planner turns your subjects, how heavy each one is, how confident you feel, the exam date and the hours you really have into a dated day-by-day plan. Free, no sign-in, runs in your browser."><link rel="canonical" href="https://studyplanner.click/study-planner/">
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css"><script src="/analytics.js"></script><script type="application/ld+json" data-audit="ld">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Study Planner", "url": "https://studyplanner.click/study-planner/", "description": "A study planner turns your subjects, how heavy each one is, how confident you feel, the exam date and the hours you really have into a dated day-by-day plan. Free, no sign-in, runs in your browser.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free forever, no sign-in. Supported by ads."}}</script><script type="application/ld+json" data-audit="faqld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this study planner really free, with no sign-in?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Presets, saving plans in your browser, share links, re-planning, print or PDF, the .ics calendar file and copy-as-text are all free with no account. The site is supported by ads."}}, {"@type": "Question", "name": "Where are my subjects and my plan stored?", "acceptedAnswer": {"@type": "Answer", "text": "In your own browser. Your subjects and settings sit in the form, saved plans go into browser storage, and a shared plan is encoded in the link itself. Nothing is uploaded and there is no account attached to it."}}, {"@type": "Question", "name": "How does the planner decide how much time each subject gets?", "acceptedAnswer": {"@type": "Answer", "text": "Automatically by heaviness times confidence: Heavy and Shaky scores 3 × 5 = 15, Light and Confident scores 1 × 1 = 1, and each subject takes its share of the minutes actually available. Move a share slider and that subject is locked to your number instead."}}, {"@type": "Question", "name": "How is this page different from the study plan maker or the exam study planner?", "acceptedAnswer": {"@type": "Answer", "text": "Same planner, different starting point. This page answers the head term with the tool straight after the answer and one worked example; the study plan maker loads three worked examples, the exam study planner sets the plan length to Until my exam and flags the last two days as final review, and the academic planner is aimed at a whole term."}}]}</script></head><body>
+<header><div class="nav"><a class="logo" href="/">StudyPlanner<span>.click</span></a><nav><a href="/summer-homework-planner/">Summer Homework</a><a href="/academic-planner/">Academic Planner</a><a href="/student-planner/">Student Planner</a><a href="/study-schedule/">Study Schedule</a><a href="/college-planner/">College Planner</a><a href="/exam-study-planner/">Exam Planner</a><a href="/habit-tracker/">Habit Tracker</a><a href="/free/">Free Forever</a></nav></div></header>
+<main class="wrap"><h1>Free Study Planner</h1><p class="lede">A study planner turns your subjects, how heavy each one is, how confident you feel, the exam date and the hours you really have into a dated day-by-day plan. It is free, needs no sign-in, and runs entirely in your browser.</p><ul class="trustbadges" data-audit="trust"><li><strong>Free forever</strong></li><li>No sign-in</li><li>Plans stay in your browser</li><li>Print / PDF / .ics export</li></ul><div class="tool"><div id="subjects"></div>
+<button type="button" class="ghost" id="addSubj" onclick="addSubject()">+ Add subject</button>
+<div class="row" style="margin-top:14px"><label>Plan length<select id="period"><option value="7">7 days</option><option value="14">2 weeks</option><option value="30">1 month</option><option value="90">3 months</option><option value="exam" selected>Until my exam</option><option value="custom">Custom dates</option></select></label>
+<label>Start date<input type="date" id="start"></label>
+<label>Exam date<input type="date" id="exam"></label>
+<label>Custom end date<input type="date" id="end"></label>
+<label>Session length<select id="session"><option value="25">25 min</option><option value="30">30 min</option><option value="45" selected>45 min</option><option value="60">60 min</option><option value="90">90 min</option></select></label></div>
+<label style="font-size:13.5px;color:#55606e">Study hours per day (0 = rest day)</label>
+<div class="wdgrid"><label>Mon<input type="number" class="wd" data-dow="1" min="0" max="16" step="0.5" value="2"></label><label>Tue<input type="number" class="wd" data-dow="2" min="0" max="16" step="0.5" value="2"></label><label>Wed<input type="number" class="wd" data-dow="3" min="0" max="16" step="0.5" value="2"></label><label>Thu<input type="number" class="wd" data-dow="4" min="0" max="16" step="0.5" value="2"></label><label>Fri<input type="number" class="wd" data-dow="5" min="0" max="16" step="0.5" value="2"></label><label>Sat<input type="number" class="wd" data-dow="6" min="0" max="16" step="0.5" value="3"></label><label>Sun<input type="number" class="wd" data-dow="0" min="0" max="16" step="0.5" value="0"></label></div>
+<div id="exceptions"></div>
+<button type="button" class="ghost" onclick="addException()">+ Exception day (holiday / busy day)</button>
+<div class="actions"><button class="primary" onclick="generate()">Generate my plan</button></div>
+<div class="actions" id="exports" style="display:none"><button class="ghost" onclick="window.print()">Print / Save PDF</button><button class="ghost" onclick="downloadICS()">Download .ics calendar</button><button class="ghost" onclick="copyPlan()">Copy as text</button></div>
+<div id="result"></div></div><div class="adslot" data-ad-slot="placeholder" aria-label="Advertisement"><span>Ad</span></div>
+
+<h2>What your plan comes out with</h2>
+<p>The planner above does exactly this and nothing else:</p>
+<ul>
+<li><strong>Shares weighted by heaviness × confidence.</strong> A subject's automatic share is weight × (6 − confidence). Heavy and Shaky scores 3 × 5 = 15; Light and Confident scores 1 × 1 = 1, so the shaky heavy subject takes fifteen times the share. Every subject also has a share slider: move it and that subject is locked to your number, and the unlocked subjects split what is left by the same weighting.</li>
+<li><strong>Spaced-review blocks at 1, 3 and 7 days.</strong> Once a subject has appeared, its later sessions are flagged “spaced review” when the gap is 1, 3 or 7 days — and every 7 days after that. Set plan length to “Until my exam” and the last two days of the period are flagged “final review”.</li>
+<li><strong>Different hours for every weekday, 0 = rest day.</strong> Enter hours for Mon–Sun; a 0 means no sessions that day. Days with nothing scheduled are left out of the plan it draws.</li>
+<li><strong>Exception days.</strong> Add any date — a holiday, a shift, a birthday — and its hours replace the weekday pattern for that day, including 0 for a rest day.</li>
+<li><strong>Session length.</strong> 25, 30, 45, 60 or 90 minutes. The last session of a day is cut to the capacity still free and to the subject's remaining budget, rounded to the nearest 5 minutes; if that would be under 15 minutes, nothing more is placed that day.</li>
+<li><strong>Overload warning with the exact hours short.</strong> Type target hours for a subject and the planner compares the target total with the minutes actually in the period. If the targets exceed it, the warning states the target total, the available total and the shortfall in hours — and the plan below it fits what really fits.</li>
+<li><strong>Drag sessions between days.</strong> Drag any block onto another day to move it; the plan redraws.</li>
+<li><strong>Tick sessions off.</strong> Every block has a checkbox. Checked sessions are struck through, and the summary card adds the hours done and the percentage.</li>
+<li><strong>Regenerating keeps your check-offs.</strong> Checked sessions are carried into the new plan on their original date, using that day's capacity and that subject's budget first.</li>
+<li><strong>Print / Save PDF, .ics calendar, copy as text.</strong> Print the plan or save it as a PDF, download an .ics file with one event per study day for Google or Apple Calendar, copy the plan as plain text, and share a link that encodes the whole plan.</li>
+</ul>
+<p>New to this? The step-by-step walkthrough in <a href="/how-to-create-a-study-planner/">how to create a study planner</a> covers picking subjects, hours and rest days before you touch the tool.</p>
+
+<h2>One worked example, with the arithmetic</h2>
+<p>Three subjects, 14 days starting on a Monday, 45-minute sessions, weekdays 2 hours, Saturday 3 hours, Sunday 0.</p>
+<p><strong>Step 1 — time available.</strong> Mon–Fri over two weeks = 10 days × 120 min = 1,200 min. Saturdays = 2 × 180 min = 360 min. Sundays 0. Total = 1,560 min = 26.0 h.</p>
+<p><strong>Step 2 — shares.</strong> A is Heavy and Okay: 3 × (6 − 3) = 9. B is Normal and Okay: 2 × 3 = 6. C is Normal and Shaky: 2 × 5 = 10. Total 25, so A 36%, B 24%, C 40%.</p>
+<p><strong>Step 3 — budgets.</strong> 1,560 × 36% = 561.6 min; 1,560 × 24% = 374.4 min; 1,560 × 40% = 624 min.</p>
+<p><strong>Step 4 — filling the days.</strong> Each day is filled with 45-minute sessions, always taking the subject with the most budget left first, until the day's hours are used.</p>
+<div class="tablewrap"><table>
+<tr><th>Day</th><th>Hours</th><th>Sessions the planner places</th><th>Flags</th></tr>
+<tr><td>1 Mon</td><td>2 h</td><td>C 45, C 45, C 30</td><td>—</td></tr>
+<tr><td>2 Tue</td><td>2 h</td><td>C 45, C 45, C 30</td><td>spaced review ×3</td></tr>
+<tr><td>3 Wed</td><td>2 h</td><td>A 45, A 45, A 30</td><td>—</td></tr>
+<tr><td>4 Thu</td><td>2 h</td><td>A 45, A 45, A 30</td><td>spaced review ×3</td></tr>
+<tr><td>5 Fri</td><td>2 h</td><td>C 45, C 45, C 30</td><td>—</td></tr>
+<tr><td>6 Sat</td><td>3 h</td><td>B 45 × 4</td><td>—</td></tr>
+<tr><td>7 Sun</td><td>0</td><td>rest day — left out of the plan</td><td>—</td></tr>
+<tr><td>8 Mon</td><td>2 h</td><td>A 45, A 45, A 30</td><td>—</td></tr>
+<tr><td>9 Tue</td><td>2 h</td><td>C 45, C 45, C 30</td><td>—</td></tr>
+<tr><td>10 Wed</td><td>2 h</td><td>A 45, A 45, A 30</td><td>spaced review ×3</td></tr>
+<tr><td>11 Thu</td><td>2 h</td><td>B 45, B 45, B 30</td><td>—</td></tr>
+<tr><td>12 Fri</td><td>2 h</td><td>C 45, C 45, C 30</td><td>—</td></tr>
+<tr><td>13 Sat</td><td>3 h</td><td>A 45, B 45, A 35, B 30, C 25</td><td>spaced review on both B blocks</td></tr>
+<tr><td>14 Sun</td><td>0</td><td>rest day — left out of the plan</td><td>—</td></tr>
+</table></div>
+<p><strong>Step 5 — totals.</strong> A: 120 + 120 + 120 + 120 + 80 = 560 min (9 h 20 min). B: 180 + 120 + 75 = 375 min (6 h 15 min). C: 120 × 5 + 25 = 625 min (10 h 25 min). Sum = 1,560 min = 26.0 h, the whole available time. The summary card reads 12 study days, 26.0 h planned, 3 subjects.</p>
+<p class="note">No overload warning appears here because no target hours were typed in. The 35- and 25-minute sessions on day 13 are the tail of each subject's budget: the planner rounds the remaining budget to the nearest 5 minutes, so the final plan can sit a minute or two either side of the exact budget (A 561.6 → 560, B 374.4 → 375, C 624 → 625).</p>
+<p><button type="button" class="ghost" onclick="loadStudyPlannerExample()">Load this example into the planner above</button></p>
+
+<h2>When the plan breaks</h2>
+<p><strong>You miss a day.</strong> Tick off whatever you did finish, then press “Fell behind? Re-plan”. Unfinished sessions from past days are collected and pushed forward into the first upcoming days that still have capacity under the weekday hours currently in the form; sessions you already ticked stay where they are. The alert says how many sessions moved, and if any could not be placed within 180 days it tells you that too.</p>
+<p><strong>Your confidence changes.</strong> Change a subject's heaviness or confidence and press “Generate my plan” again — shares and budgets are recalculated from the new numbers.</p>
+<p><strong>You regenerate.</strong> Check-offs survive. Checked sessions are re-inserted on their original date, consuming that day's capacity and that subject's budget first, so you do not lose progress by changing hours or subjects.</p>
+<p><strong>Unfinished time moves forward, not all onto tomorrow.</strong> Re-plan spreads the backlog over the real hours of the coming days instead of doubling a single day, and anything that will not fit is reported as unplaced rather than quietly dropped. If the backlog is genuinely too big, that is useful early information: add hours, extend the period, or trim a subject's target.</p>
+
+<h2>Where to go next</h2>
+<p>This page is the general entry point. The <a href="/study-plan-maker/">study plan maker</a> page loads three finished examples — finals week, a 90-day certification and a summer plan — with the hour maths shown. The <a href="/exam-study-planner/">exam study planner</a> sets the plan length to “Until my exam” and flags the last two days as final review. And the <a href="/academic-planner/">academic planner</a> is written for a whole term of courses rather than a single deadline.</p>
+
+<section data-audit="faq"><h2>Frequently asked questions</h2>
+<details><summary>Is this study planner really free, with no sign-in?</summary><p>Yes. Presets, saving plans in your browser, share links, re-planning, print or PDF, the .ics calendar file and copy-as-text are all free with no account. The site is supported by ads.</p></details>
+<details><summary>Where are my subjects and my plan stored?</summary><p>In your own browser. Your subjects and settings sit in the form, saved plans go into browser storage, and a shared plan is encoded in the link itself. Nothing is uploaded and there is no account attached to it.</p></details>
+<details><summary>How does the planner decide how much time each subject gets?</summary><p>Automatically by heaviness times confidence: Heavy and Shaky scores 3 × 5 = 15, Light and Confident scores 1 × 1 = 1, and each subject takes its share of the minutes actually available. Move a share slider and that subject is locked to your number instead. The worked example above shows the full sum.</p></details>
+<details><summary>How is this page different from the study plan maker or the exam study planner?</summary><p>Same planner, different starting point. This page answers the head term with the tool straight after the answer and one worked example; the <a href="/study-plan-maker/">study plan maker</a> loads three worked examples, the <a href="/exam-study-planner/">exam study planner</a> sets the plan length to “Until my exam” and flags the last two days as final review, and the <a href="/academic-planner/">academic planner</a> is aimed at a whole term.</p></details>
+</section>
+<div class="adslot" data-ad-slot="placeholder" aria-label="Advertisement"><span>Ad</span></div></main>
+<footer><div class="foot"><div><strong>StudyPlanner.click</strong><br>Free study planner — no sign-in.<br>Contact: <!--email_off-->hello@studyplanner.click<!--/email_off--></div>
+<div><a href="/summer-homework-planner/">Summer Homework Planner</a><br><a href="/summer-reading-log-printable/">Summer Reading Log Printable</a><br><a href="/back-to-school-planner/">Back to School Planner</a></div>
+<div><a href="/academic-planner/">Academic Planner</a><br><a href="/student-planner/">Student Planner</a><br><a href="/study-schedule/">Study Schedule</a><br><a href="/college-planner/">College Planner</a></div>
+<div><a href="/exam-study-planner/">Exam Study Planner</a><br><a href="/how-to-create-a-study-planner/">How to Create a Study Planner</a><br><a href="/habit-tracker/">Habit Tracker</a><br><a href="/free/">Free Forever</a></div>
+<div><a href="/about/">About</a><br><a href="/terms/">Terms</a><br><a href="/privacy/">Privacy</a></div></div></footer>
+<script src="/planner.js"></script>
+<script>
+// Fills the existing tool inputs for the worked example above. Uses planner.js
+// helpers only; nothing in planner.js is changed.
+function loadStudyPlannerExample(){
+  var box=document.getElementById('subjects'); if(!box) return;
+  box.innerHTML='';
+  document.getElementById('exceptions').innerHTML='';
+  var today=new Date(); today.setHours(0,0,0,0);
+  var dow=today.getDay();
+  var add=(dow===1)?0:(8-dow)%7; // next Monday, or today if today is Monday
+  document.getElementById('start').value=iso(new Date(today.getTime()+add*86400000));
+  [['Subject A',3,3],['Subject B',2,3],['Subject C',2,1]]
+    .forEach(function(s){ addSubject(s[0],s[1],s[2]); });
+  document.getElementById('period').value='14';
+  document.getElementById('session').value='45';
+  document.querySelectorAll('.wd').forEach(function(el){
+    var d=+el.dataset.dow;
+    el.value=(d===0)?0:((d===6)?3:2);
+  });
+  refreshShares();
+  var tool=document.querySelector('.tool');
+  if(tool) tool.scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script></body></html>
