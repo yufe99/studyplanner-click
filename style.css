@@ -88,3 +88,31 @@ details p{margin:8px 0 2px;color:#3a4452}
   input,select{font-size:16px}
 }
 @media print{.sharecard,.trustbadges{display:none}}
+
+/* habit tracker */
+.habit-presets{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.preset-chip{padding:7px 13px;font-size:13.5px;border-radius:999px}
+#habit-msg{min-height:22px;margin:10px 0 0;color:#7a5a12;font-size:14.5px}
+.weekbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.weekbar strong{font-size:16px}
+.weekbar .mini{padding:7px 13px}
+.weekbar .mini:disabled{opacity:.4;cursor:default}
+.habit-table{min-width:720px}
+.habit-table th span{display:block;font-weight:400;color:#8a94a3;font-size:12px}
+.habit-table th,.habit-table td{text-align:center;vertical-align:middle}
+.habit-table .habit-name-col{text-align:left;min-width:190px}
+.habit-table .is-today{background:#fff8ea}
+.habit-meta{display:block;color:#55606e;font-size:13px;margin-top:2px}
+.habit-actions{display:block;margin-top:7px}
+.done-today{background:#2456c8;color:#fff}
+.check-cell{width:38px;height:38px;padding:0;border-radius:50%;border:2px solid #cfd4dc;background:#fff;color:#fff;font-size:18px;line-height:1}
+.check-cell.on{background:#2e9e5b;border-color:#2e9e5b}
+.check-cell:disabled{opacity:.35;cursor:default;border-style:dashed}
+.check-cell:not(:disabled):hover{border-color:#2e9e5b}
+.streak-cell strong{display:block;color:#2456c8;font-size:16px}
+.streak-cell span{color:#55606e;font-size:12.5px;white-space:nowrap}
+.habit-del{padding:6px 10px;font-size:13px}
+.habit-empty{margin:14px 0 4px;color:#3a4452}
+.habit-hint{color:#55606e;font-size:13.5px;margin:10px 0 0}
+.habit-backup{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px;font-size:13.5px;color:#55606e}
+@media print{.habit-presets,.weekbar,.habit-backup,.habit-del,.habit-actions{display:none}}

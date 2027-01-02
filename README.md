@@ -4,4 +4,4 @@ Free study planner: turn your subjects and exam date into a day-by-day study pla
 
 **Live site: https://studyplanner.click**
 
-Pages: academic planner, student planner, study schedule, college planner, exam study planner.
+Pages: academic planner, student planner, study schedule, college planner, exam study planner, habit tracker.
